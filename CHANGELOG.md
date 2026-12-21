@@ -1,5 +1,15 @@
 # Change Log
 
+## 4.1.8
+
+### Changed
+
+- `@xmldom/xmldom` is a peer dependency, so an application and this package share one copy. 0.8.15 and 0.9.12 or later both work.
+
+### Removed
+
+- Unused `jszip` dependency.
+
 ## [4.1.1 - 2024-08-12](https://github.com/alonrbar/easy-template-x/tree/v4.1.1)
 
 ### Fixed

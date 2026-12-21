@@ -170,8 +170,8 @@ export const XmlNode = {
             }
         }
 
-        // children
-        if (domNode.childNodes) {
+        // children (xmldom 0.9 also gives text and comments an empty child list)
+        if (domNode.nodeType === domNode.ELEMENT_NODE || domNode.childNodes?.length) {
             xmlNode.childNodes = [];
             let prevChild: XmlNode;
             for (let i = 0; i < domNode.childNodes.length; i++) {
