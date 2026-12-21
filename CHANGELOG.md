@@ -1,5 +1,12 @@
 # Change Log
 
+## 4.1.9
+
+### Fixed
+
+- The main document is parsed once for each file. Looking up the headers and footers used to parse it six times.
+- A paragraph separator (U+2029) in a document's text is kept with `@xmldom/xmldom` 0.9, as it is with 0.8.
+
 ## 4.1.8
 
 ### Changed

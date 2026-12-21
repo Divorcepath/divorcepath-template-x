@@ -35,6 +35,11 @@ describe(nameof(XmlParser), () => {
             expect(parser.domParse(xml).documentElement.textContent).toEqual('hi');
         });
 
+        it('keeps a paragraph separator and normalizes the line endings', () => {
+            const doc = parser.domParse('<a>1\u20292\r\n3\r4\u20285</a>');
+            expect(doc.documentElement.textContent).toEqual('1\u20292\n3\n4\n5');
+        });
+
         it('returns the namespace that a part declares', () => {
             const doc = parser.domParse('<w:document xmlns:w="urn:test"/>');
             expect(doc.documentElement.namespaceURI).toEqual('urn:test');
