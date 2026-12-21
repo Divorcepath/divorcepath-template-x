@@ -53,6 +53,20 @@ const OOXML_NAMESPACES = {
     wps: 'http://schemas.microsoft.com/office/word/2010/wordprocessingShape'
 };
 
+/**
+ * Turn every line ending into a line feed, the way xmldom 0.8 does. By default
+ * 0.9 also replaces the paragraph separator (U+2029), which changes a
+ * document's text.
+ *
+ * @param xml The xml about to be parsed.
+ * @returns The xml with line feeds only.
+ */
+function normalizeLineEndings(xml: string): string {
+    return xml
+        .replace(/\r[\n\u0085]/g, '\n')
+        .replace(/[\r\u0085\u2028]/g, '\n');
+}
+
 export class XmlParser {
 
     private static xmlHeader = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
@@ -61,7 +75,10 @@ export class XmlParser {
      * handles xml namespaces more forgivingly (required mainly by the
      * RawXmlPlugin).
      */
-    private static readonly parser = new DOMParser({ xmlns: OOXML_NAMESPACES });
+    private static readonly parser = new DOMParser({
+        xmlns: OOXML_NAMESPACES,
+        normalizeLineEndings
+    });
 
     /**
      * Parse a file part or a snippet of one.

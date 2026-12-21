@@ -13,6 +13,9 @@ export class XmlPart {
 
     private root: XmlNode;
 
+    /** The one read of this part, shared by callers that ask at the same time. */
+    private loading: Promise<XmlNode>;
+
     constructor(
         public readonly path: string,
         private readonly zip: Zip,
@@ -28,13 +31,16 @@ export class XmlPart {
     /**
      * Get the xml root node of the part.
      * Changes to the xml will be persisted to the underlying zip file.
+     *
+     * The part is read once, also when several callers ask before the first
+     * read is done. They all get the same node.
+     *
+     * @returns The part's root node.
+     * @throws When the part is missing or its xml is not well-formed.
      */
-    public async xmlRoot(): Promise<XmlNode> {
-        if (!this.root) {
-            const xml = await this.zip.getFile(this.path).getContentText();
-            this.root = this.xmlParser.parse(xml);
-        }
-        return this.root;
+    public xmlRoot(): Promise<XmlNode> {
+        this.loading ??= this.load();
+        return this.loading;
     }
 
     /**
@@ -61,5 +67,21 @@ export class XmlPart {
 
         // save rels
         await this.rels.save();
+    }
+
+    //
+    // private methods
+    //
+
+    /**
+     * Read and parse the part.
+     *
+     * @returns The part's root node.
+     * @throws When the part is missing or its xml is not well-formed.
+     */
+    private async load(): Promise<XmlNode> {
+        const xml = await this.zip.getFile(this.path).getContentText();
+        this.root = this.xmlParser.parse(xml);
+        return this.root;
     }
 }
