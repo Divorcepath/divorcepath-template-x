@@ -6,6 +6,10 @@
 
 - `@xmldom/xmldom` is a peer dependency, so an application and this package share one copy. 0.8.15 and 0.9.12 or later both work.
 
+### Fixed
+
+- Tag options (`{# loop [loopOver: "row"]}`) in an application that bundles this package: `JSON5.parse` was undefined there.
+
 ### Removed
 
 - Unused `jszip` dependency.
